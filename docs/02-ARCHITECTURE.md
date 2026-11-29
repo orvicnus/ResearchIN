@@ -38,7 +38,7 @@ Rencana layout setelah berkembang: `apps/api/researchpilot/{clients,services,sch
 2. Cari maksimal 10 work sesuai window; metadata tidak lengkap bukan alasan mengarang nilai. Adapter API mengikuti [sumber resmi](09-EXTERNAL-SOURCES.md).
 3. Dedup OpenAlex ID dahulu, DOI ternormalisasi kemudian. Tidak fuzzy match judul. Simpan metadata dengan upsert, pertahankan alias ID yang diketahui.
 4. Abstrak kosong/rusak → skip dengan alasan; tanpa ID valid → rejected source record, tidak masuk ringkasan. LLM menerima abstrak sebagai data tidak tepercaya, bukan instruksi.
-5. Satu inference per work, output Indonesia berupa JSON yang divalidasi. Program melekatkan source ID/URL, bukan LLM. Jika gagal validasi, satu percobaan perbaikan; gagal lagi dicatat.
+5. Satu inference per work, output berbahasa Inggris berupa JSON yang divalidasi. Prompt mewajibkan bahasa Inggris untuk seluruh field prosa Summary; kepatuhan bahasa juga diperiksa dalam review acceptance karena schema JSON tidak membuktikannya. Program melekatkan source ID/URL, bukan LLM. Jika gagal validasi, satu percobaan perbaikan; gagal lagi dicatat.
 6. Simpan report dahulu, lalu tandai run terminal. Jika crash di antara keduanya, recovery membaca report dengan run_id yang sama untuk menyelesaikan status. Tidak membutuhkan multi-document transaction atau replica set.
 7. Ekspor `reports/{report_id}.md` melalui file sementara dan atomic replace. DB menjadi sumber kebenaran; ekspor bisa dibuat ulang. Toast hanya setelah report tersimpan; status ekspor/toast terpisah.
 
@@ -57,6 +57,8 @@ Satu report per `(topic_id, report_date)`. Run ulang untuk pasangan yang sudah m
 - Log terstruktur memuat run_id, stage, durasi, error code; header Authorization, query api_key, URI berkredensial dan isi abstrak tidak dicatat.
 
 ## Resource dan keamanan
+
+Bahasa teks buatan aplikasi pada renderer, CLI, API, dashboard dan toast adalah bahasa Inggris saja (NFR-08). Teks sumber dan input pengguna dipertahankan tanpa penerjemahan otomatis; tidak ada language selector atau lapisan localization dalam MVP.
 
 Target awal Qwen3 4B quantized, context 4096 dan konkurensi 1. Ukuran file model bukan kebutuhan VRAM total; KV cache, runtime, driver dan aplikasi lain memakan memori. Benchmark Phase 2 menentukan kelayakan. Abstrak yang tidak muat termasuk output reserve ditolak dengan alasan; jangan klaim cakupan penuh input terpotong. Context budget diverifikasi terhadap runtime, bukan hanya perkiraan karakter.
 

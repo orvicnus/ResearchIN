@@ -17,6 +17,12 @@ Tanggal baseline: 24 November 2026. Status **Baseline** berarti pilihan mengikut
 | ADR-011 | Batas 3 topik ×10 kandidat, window 30 hari; Provisional | seluruh hasil, hanya satu hari | Dataset kecil untuk belajar dan laptop; bukan surveillance komprehensif, late indexing mungkin terlewat |
 | ADR-012 | Dokumen tambahan 08–10; Baseline | gabungkan semua ke README | Pisahkan konvensi, sumber berubah-ubah dan audit Phase 0 agar mudah direview; tidak menambah infrastruktur |
 
+## ADR-013 — Bahasa keluaran produk
+
+Tanggal: 29 November 2026. Status: **Baseline — revisi eksplisit pengguna**. Menggantikan requirement keluaran berbahasa Indonesia pada baseline 24 November.
+
+Keputusan: bahasa Inggris saja untuk teks yang dihasilkan aplikasi, termasuk Summary, laporan, CLI, API, UI dan toast. Alternatif keluaran Indonesia atau multibahasa tidak diperlukan. Metadata, abstrak sumber dan input pengguna tetap asli; tidak menambahkan filter bahasa pencarian. Dokumentasi dan mentoring tetap berbahasa Indonesia. Konsekuensi: selaraskan prompt, template, contoh pesan dan acceptance tests; tidak menambah dependency, parameter bahasa atau perubahan schema. Traceability: NFR-08 dan AT-08.
+
 ## Hal yang harus diputuskan kemudian
 
 - Versi Python/Node/dependency dan lock file: ditentukan serta diverifikasi ketika fasenya dimulai; tidak mengklaim versi latest tanpa pemeriksaan.

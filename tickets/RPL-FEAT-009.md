@@ -19,6 +19,8 @@ Toast merupakan efek tambahan yang bisa gagal karena sesi Windows.
 
 ## Technical requirements
 
+Judul dan isi toast buatan aplikasi berbahasa Inggris saja (NFR-08); nama topik pengguna tetap asli. Contoh judul sukses: `Research report ready`.
+
 Windows-Toasts; verifikasi API/setup resmi saat implementasi; sesi interaktif; status notification terpisah.
 
 ## Dependencies
@@ -31,7 +33,7 @@ Pelajari toast minimal → adapter notifier → integrasi post-save → uji logi
 
 ## Acceptance criteria
 
-Toast sukses/parsial sesuai report; notifikasi gagal tidak mengubah report menjadi failed; error tercatat.
+Toast sukses/parsial sesuai report dan teks buatan aplikasi berbahasa Inggris; notifikasi gagal tidak mengubah report menjadi failed; error tercatat.
 
 ## Test scenarios
 

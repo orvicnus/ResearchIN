@@ -19,7 +19,7 @@ Unit test saja tidak membuktikan pipeline nyata bekerja.
 
 ## Technical requirements
 
-Jalankan AT-01 sampai AT-07; benchmark hardware aktual; pisahkan DB test/real; review manusia.
+Jalankan AT-01 sampai AT-08; benchmark hardware aktual; pisahkan DB test/real; review manusia. AT-08 memeriksa NFR-08: bahasa Inggris saja pada teks buatan aplikasi, sedangkan metadata/abstrak sumber dan input pengguna tetap asli.
 
 ## Dependencies
 
@@ -31,7 +31,7 @@ Kumpulkan bukti tiap fase → uji end-to-end → audit sumber/secret → catat r
 
 ## Acceptance criteria
 
-Semua acceptance relevan lulus atau scope direvisi eksplisit; laporan tidak mengklaim membaca PDF.
+Semua acceptance relevan lulus atau scope direvisi eksplisit; laporan tidak mengklaim membaca PDF; seluruh teks buatan aplikasi berbahasa Inggris dan 10 ringkasan direview bahasa serta kesetiaannya terhadap abstrak.
 
 ## Test scenarios
 

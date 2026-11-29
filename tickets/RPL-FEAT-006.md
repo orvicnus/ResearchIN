@@ -19,6 +19,8 @@ Persistence diakses melalui service yang bisa diuji.
 
 ## Technical requirements
 
+Seluruh pesan error buatan API berbahasa Inggris saja (NFR-08); contoh validation error: `Query must not be empty.` Input pengguna dan metadata sumber tidak diterjemahkan otomatis.
+
 Seluruh endpoint 03-API-SPEC; satu worker; loopback; CORS allowlist; Origin/Host guards; error envelope.
 
 ## Dependencies
@@ -31,7 +33,7 @@ Pecah health → topics → works/report detail → pagination/markdown → erro
 
 ## Acceptance criteria
 
-Endpoint/status/schema sesuai spesifikasi; batas 3 topik aktif; tidak menjalankan inference dalam HTTP request.
+Endpoint/status/schema sesuai spesifikasi; pesan buatan API berbahasa Inggris pada semua jalur error; batas 3 topik aktif; tidak menjalankan inference dalam HTTP request.
 
 ## Test scenarios
 

@@ -19,6 +19,8 @@ API stabil menjadi batas integrasi UI.
 
 ## Technical requirements
 
+Seluruh label, navigasi, validasi form dan pesan loading/empty/error buatan dashboard berbahasa Inggris saja (NFR-08). Tidak perlu language selector. Metadata dan input pengguna ditampilkan dalam bahasa aslinya.
+
 Nuxt 4/Vue 3; form topics, report list/detail; API composable; sumber aman; tidak ada key di frontend.
 
 ## Dependencies
@@ -31,7 +33,7 @@ Pecah page layout → fetch composable → list/detail → topic form → empty/
 
 ## Acceptance criteria
 
-Riwayat dan sumber tampil; topik dapat diubah/nonaktif; backend error bukan empty palsu; HTML tidak dieksekusi.
+Riwayat dan sumber tampil; seluruh teks buatan UI berbahasa Inggris; topik dapat diubah/nonaktif; backend error bukan empty palsu; HTML tidak dieksekusi.
 
 ## Test scenarios
 

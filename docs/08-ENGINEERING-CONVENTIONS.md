@@ -6,6 +6,8 @@ Pengembang menulis kode, menjalankan perintah aplikasi/tes, dan melakukan commit
 
 ## Siklus tiket
 
+Konvensi bahasa produk (revisi 29 November 2026): seluruh teks buatan aplikasi menggunakan bahasa Inggris saja, sesuai NFR-08 dan ADR-013. Dokumentasi/penjelasan mentor tetap Indonesia; contoh literal pesan aplikasi menggunakan Inggris. Metadata/abstrak sumber dan input pengguna tidak diterjemahkan otomatis.
+
 `Backlog → Ready → In Progress → In Review → Done`.
 
 Ready berarti scope, acceptance criteria dan dependensi sudah jelas/terpenuhi. Saat dipilih, mentor menjelaskan tujuan, konsep dasar, library, alur, file/fungsi dan pseudocode seperlunya. Pengembang mengimplementasikan. Review memeriksa perilaku, error handling dan pemahaman, lalu merekomendasikan tes relevan. Done membutuhkan bukti, bukan sekadar file sudah dibuat.

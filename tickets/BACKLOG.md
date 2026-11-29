@@ -19,6 +19,8 @@ Baseline 24 November 2026. Status: `Backlog → Ready → In Progress → In Rev
 
 ## Urutan pengembangan
 
+Revisi requirement 29 November 2026: bahasa Inggris saja untuk seluruh teks buatan aplikasi (NFR-08, ADR-013), diuji melalui AT-08. Berlaku pada CLI FEAT-001/008, AI FEAT-003, report FEAT-004, API FEAT-006, UI FEAT-007 dan toast FEAT-009. Metadata/abstrak sumber dan input pengguna tetap asli. Tidak menambah fitur multibahasa; status tiket tidak berubah karena revisi dokumentasi ini.
+
 0. Review spesifikasi dan setup Git/Python. Dokumen sudah dibuat, persetujuan review belum diberikan.
 1. FEAT-001: HTTP/JSON/terminal. FEAT-002: schema, metadata, abstrak dan dedup.
 2. FEAT-003: AI lokal dan benchmark. FEAT-004: laporan Markdown.

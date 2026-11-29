@@ -21,6 +21,8 @@ Error umum semua endpoint: 500 internal_error dengan pesan aman dan request_id. 
 
 ## Input topik
 
+Bahasa pesan buatan API dan laporan adalah Inggris saja (NFR-08). Nilai input pengguna dan metadata/abstrak sumber dipertahankan dalam bahasa aslinya. API tidak menyediakan parameter pemilihan bahasa pada MVP.
+
 `TopicCreate`: `name` string 1–100 setelah trim; `query` string 1–200 setelah trim; `enabled` boolean default true; `max_works` integer 1–10 default 10; `lookback_days` integer 1–365 default 30. Nilai string angka tidak diterima untuk integer. Null tidak diterima untuk kelima field. Query dikirim sebagai parameter HTTP, bukan interpolasi URL. Maksimal 3 topik enabled; pelanggaran → 409 active_topic_limit. Pembatasan ini dijalankan dengan satu worker API dan serialisasi operasi perubahan topik; multiple worker di luar MVP.
 
 `TopicPatch`: field sama, seluruhnya optional tetapi minimal satu field harus hadir; null tetap ditolak. `id`, timestamps dan field hasil tidak boleh ditulis pengguna.
@@ -28,13 +30,13 @@ Error umum semua endpoint: 500 internal_error dengan pesan aman dan request_id. 
 Contoh request POST:
 
 ```json
-{"name":"AI untuk pendidikan","query":"artificial intelligence education","max_works":5,"lookback_days":30,"enabled":true}
+{"name":"AI in education","query":"artificial intelligence education","max_works":5,"lookback_days":30,"enabled":true}
 ```
 
 Contoh response 201 (ID dan tanggal ilustratif, bukan hasil eksekusi):
 
 ```json
-{"id":"11111111-1111-4111-8111-111111111111","name":"AI untuk pendidikan","query":"artificial intelligence education","max_works":5,"lookback_days":30,"enabled":true,"created_at":"2026-11-24T10:00:00Z","updated_at":"2026-11-24T10:00:00Z"}
+{"id":"11111111-1111-4111-8111-111111111111","name":"AI in education","query":"artificial intelligence education","max_works":5,"lookback_days":30,"enabled":true,"created_at":"2026-11-24T10:00:00Z","updated_at":"2026-11-24T10:00:00Z"}
 ```
 
 ## Schema response
@@ -59,7 +61,7 @@ Pagination: page default 1, min 1, max 10000; page_size default 20, rentang 1–
 ## Error contract
 
 ```json
-{"error":{"code":"validation_error","message":"Query tidak boleh kosong.","details":[{"field":"query","reason":"blank"}],"request_id":"22222222-2222-4222-8222-222222222222"}}
+{"error":{"code":"validation_error","message":"Query must not be empty.","details":[{"field":"query","reason":"blank"}],"request_id":"22222222-2222-4222-8222-222222222222"}}
 ```
 
 `details` array `{field:string, reason:string}`, kosong untuk non-validation. `request_id` UUID per request. Pemetaan: 404 `not_found`; 409 `active_topic_limit`; 415 `unsupported_media_type`; 422 `validation_error`; 503 `database_unavailable`; 500 `internal_error`. Handler harus menormalkan error validasi bawaan FastAPI menjadi envelope ini, tanpa memantulkan input secret.

@@ -19,6 +19,8 @@ Automation dirakit setelah komponen data/AI/persistence stabil.
 
 ## Technical requirements
 
+Pesan status/error buatan CLI pipeline dan prosa log aplikasi berbahasa Inggris saja (NFR-08). Kode status dan error tetap mengikuti kontrak yang ada.
+
 Exclusive OS file lock; retry terbatas; tanggal Jakarta; run lifecycle; logging aman; Scheduler tanpa overlap.
 
 ## Dependencies

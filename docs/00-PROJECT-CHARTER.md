@@ -4,7 +4,7 @@ Baseline v0.1 • 24 November 2026 • Pemilik: pengembang solo.
 
 ## Masalah dan visi
 
-Menemukan publikasi, memeriksa relevansi, dan membaca banyak abstrak secara manual memakan waktu. ResearchPilot AI membantu mengumpulkan kandidat publikasi dan membuat ringkasan Indonesia yang bisa ditelusuri ke sumbernya. Sistem membantu peninjauan awal; tidak menggantikan pembacaan artikel atau systematic review.
+Menemukan publikasi, memeriksa relevansi, dan membaca banyak abstrak secara manual memakan waktu. ResearchPilot AI membantu mengumpulkan kandidat publikasi dan membuat ringkasan berbahasa Inggris yang bisa ditelusuri ke sumbernya. Sistem membantu peninjauan awal; tidak menggantikan pembacaan artikel atau systematic review.
 
 ## Tujuan
 
@@ -28,7 +28,7 @@ Unduh/analisis PDF, RAG, embeddings, multi-user, hosting publik, mobile app, bib
 ## Kriteria keberhasilan
 
 - Phase 0: PRD, arsitektur, API, model data, test plan, ADR dan tiket pertama konsisten dan dapat direview.
-- MVP: pencarian satu topik menghasilkan metadata, ringkasan abstrak Indonesia dan laporan yang bisa dibuka ulang dari dashboard.
+- MVP: pencarian satu topik menghasilkan metadata, ringkasan abstrak dan laporan berbahasa Inggris yang bisa dibuka ulang dari dashboard. Seluruh teks buatan aplikasi memakai bahasa Inggris saja; metadata/abstrak sumber dan input pengguna tidak diterjemahkan otomatis.
 - Seluruh ringkasan memiliki OpenAlex ID, sumber abstrak dan label `abstract_only`; abstrak kosong tidak diringkas.
 - Pengulangan run tidak menggandakan work atau laporan harian; kegagalan parsial terlihat.
 - Tiga hari uji scheduler saat laptop aktif menghasilkan status yang jelas; toast diuji pada sesi Windows pengguna.

@@ -19,6 +19,8 @@ Dokumen dibuat dari kebutuhan pengguna; ini belum persetujuan desain final.
 
 ## Technical requirements
 
+Revisi 29 November 2026: pastikan requirement bahasa Inggris saja konsisten pada PRD, schema Summary, contoh pesan, tiket dan tests (NFR-08, AT-08, ADR-013). Bahasa penulisan dokumen tetap Indonesia.
+
 Review PRD/API/data/status/limits; konfirmasi asumsi root ResearchIN dan batas MVP.
 
 ## Dependencies

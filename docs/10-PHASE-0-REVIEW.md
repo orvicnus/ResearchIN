@@ -37,6 +37,12 @@ Audit akhir memeriksa keberadaan berkas, tautan relatif, bagian wajib tiket dan 
 
 Hasil audit berkas: 25 file Markdown, 12 tiket dengan seluruh 13 bagian wajib, 32 tautan lokal valid, 0 file implementasi di apps, dan 0 masalah struktur/tautan yang terdeteksi. Pembacaan UTF-8 juga diperiksa. Pemeriksaan ini tidak menggantikan review teknis pengguna atau pengujian runtime pada fase implementasi.
 
-## Keputusan review berikutnya
+## Revisi requirement — 29 November 2026
+
+Seluruh 25 dokumen Markdown serta konfigurasi contoh diperiksa untuk dampak perubahan bahasa. Requirement keluaran aplikasi diubah menjadi bahasa Inggris saja, termasuk seluruh field prosa Summary, laporan, pesan CLI/API, UI dan toast. Contoh pesan dan disclaimer diselaraskan. Metadata, abstrak sumber dan input pengguna tetap dalam bahasa aslinya; dokumentasi/mentoring tetap berbahasa Indonesia. Perubahan ditelusuri melalui NFR-08, AT-08 dan ADR-013 serta tiket terkait. Bagian audit 24 November di atas adalah catatan historis, bukan inventaris ulang status Git saat ini.
+
+Tidak ada kode aplikasi atau perubahan status penyelesaian tiket dalam revisi ini. Pengujian runtime tetap menunggu implementasi oleh pengembang.
+
+## Langkah berikutnya setelah revisi
 
 Pengguna meninjau RPL-DOC-001 dan asumsi batas operasional. Lanjutkan CH-001 untuk persiapan, lalu FEAT-001. Pelajari dasar Python/JSON/HTTP sebelum menulis fungsi pencarian. Tidak diperlukan keputusan tentang Docker, queue atau vector database sekarang.

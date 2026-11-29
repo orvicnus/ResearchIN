@@ -60,7 +60,7 @@ Counts memiliki integer ≥0: `retrieved`, `rejected`, `duplicates`, `selected`,
 |---|---|
 | topic_id, run_id | UUID relasi |
 | report_date, created_at | date Jakarta, datetime UTC |
-| title | string; judul report dibuat program dari nama topik dan tanggal |
+| title | string; template Inggris `Research report: {topic_name} — {report_date}`; nama topik asli dipertahankan |
 | status | succeeded / partial; report bukan run yang masih berjalan |
 | analysis_scope | literal abstract_only |
 | topic_snapshot | object sesuai definisi di atas |
@@ -74,7 +74,9 @@ ReportEntry:
 - `abstract_text:string?`, `abstract_sha256:string?` (hash UTF-8 input tepat yang dianalisis).
 - `status`: summarized / skipped / failed; `reason:string?` (misalnya missing_abstract, invalid_abstract, input_too_long, inference_timeout, invalid_output).
 - `summary:Summary?`, `model:string?`, `model_digest:string?`, `prompt_version:string?`, `generated_at:datetime?`.
-- Summary memiliki `summary_text:string` 1–2000 karakter dalam bahasa Indonesia, `methods:string?` ≤1000, `findings:string[]` maksimal 5 item masing-masing ≤500, `limitations:string?` ≤1000. Tidak ada field citation atau URL dari model.
+- Summary memiliki `summary_text:string` 1–2000 karakter, `methods:string?` ≤1000, `findings:string[]` maksimal 5 item masing-masing ≤500, `limitations:string?` ≤1000. Seluruh field prosa yang terisi wajib berbahasa Inggris; null/array kosong tetap diperbolehkan sesuai schema. Tidak ada field citation atau URL dari model.
+
+Metadata, `abstract_text`, snapshot sumber dan input topik tetap dalam bahasa aslinya. Teks buatan aplikasi pada `markdown` dan `errors[].message` berbahasa Inggris. Bahasa output ditetapkan oleh kontrak MVP; tidak menambah field bahasa, collection atau migrasi schema untuk revisi ini. Review bahasa melengkapi validasi struktur Pydantic.
 
 Entry summarized wajib memiliki summary, abstract_text/hash, model/digest, prompt_version dan generated_at; reason null. Entry skipped/failed memiliki summary null dan alasan wajib; metadata inference nullable. Analisis abstrak tidak menjamin metode, temuan, atau keterbatasan tersedia; null/array kosong berarti tidak disebutkan sumber.
 

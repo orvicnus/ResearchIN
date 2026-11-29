@@ -10,7 +10,7 @@ Dokumen ini adalah rencana; belum ada kode aplikasi atau tes yang dijalankan. Pe
 | HTTP client | sukses, results kosong, null judul/DOI/tahun, ID tidak valid, struktur results salah, JSON rusak, timeout, 400/401/403/429/5xx; tidak ada key dalam output |
 | Normalizer | nested null; repeated token; posisi acak, gap, bentrok, negatif; abstract null/kosong; tidak mengubah urutan penulis |
 | Dedup | ID sama, DOI sama beda ID, DOI null berulang, judul sama DOI berbeda; tidak fuzzy merge |
-| Summary | JSON valid tetapi field hilang/berlebih, bahasa tidak sesuai saat review, temuan tak didukung, prompt injection dalam abstrak, timeout, input panjang |
+| Summary | JSON valid tetapi field hilang/berlebih, output non-Inggris sebagai kasus gagal acceptance bahasa saat review, temuan tak didukung, prompt injection dalam abstrak, timeout, input panjang |
 | Report | source dari metadata; abstract_only selalu ada; empty/partial report; Markdown khusus dan HTML tidak menjadi script |
 | Run | transisi status, counter conservation, pengulangan tanggal sama, report tersimpan sebelum crash, lock antarproses |
 
@@ -38,6 +38,9 @@ httpx MockTransport untuk respons provider dan Ollama; injected clock untuk tang
 | AT-05 | FR-07–08 | contract tests dan alur dashboard berhasil |
 | AT-06 | FR-09–10 | tiga hari terjadwal, lock bekerja, toast failure tidak merusak report |
 | AT-07 | NFR-01–02, NFR-05–07 | secret scan/review, timeout/retry bounded, test offline, benchmark pembacaan |
+| AT-08 | NFR-08, FR-01, FR-04–05, FR-07–08, FR-10 | seluruh teks buatan CLI/API/report/UI/toast berbahasa Inggris; 10 ringkasan direview bahasa Inggrisnya; metadata dan abstrak asli tetap utuh |
+
+AT-08 mencakup pesan `No results found.`, fallback `Not available`, API error Inggris, dan disclaimer `Analysis is based on abstracts only; full texts were not analyzed.` Uji fixture sumber non-Inggris untuk memastikan sumber tidak diterjemahkan/ditolak hanya karena bahasa. Review manusia memeriksa bahasa seluruh field Summary, termasuk methods/findings/limitations, selain kesetiaan isi. Tidak perlu dependency language detector atau localization framework untuk MVP.
 
 ## Exit criteria
 

@@ -11,13 +11,15 @@
 
 ## Objective
 
-Menghasilkan Summary Indonesia yang didukung abstrak.
+Menghasilkan Summary berbahasa Inggris saja yang didukung abstrak.
 
 ## Background
 
 Metadata/abstrak tervalidasi menjadi input terbatas bagi LLM.
 
 ## Technical requirements
+
+Prompt mewajibkan seluruh field prosa Summary berbahasa Inggris (NFR-08); abstrak input dipertahankan dalam bahasa asli. Validasi schema tidak membuktikan bahasa; review acceptance memeriksanya tanpa menambah language detector wajib.
 
 Ollama Qwen3 4B; satu inference; context awal 4096; schema Summary; timeout 180s; model digest dan prompt version; satu repair maksimal.
 
@@ -31,11 +33,11 @@ Pisahkan latihan setup/benchmark → satu request → prompt → schema validati
 
 ## Acceptance criteria
 
-10 abstrak direview; tidak OOM pada konfigurasi yang diterima; abstrak missing/terlalu panjang dilewati; referensi bukan dari model.
+10 abstrak direview terhadap sumber dan bahasa Inggris pada summary_text/methods/findings/limitations; tidak OOM pada konfigurasi yang diterima; abstrak missing/terlalu panjang dilewati; referensi bukan dari model.
 
 ## Test scenarios
 
-JSON invalid, hallucination review, prompt injection, timeout, OOM, input terlalu panjang.
+JSON invalid, keluaran non-Inggris gagal acceptance bahasa saat review, fixture abstrak non-Inggris tetap asli dengan ringkasan Inggris, hallucination review, prompt injection, timeout, OOM, input terlalu panjang.
 
 ## Definition of Done
 
