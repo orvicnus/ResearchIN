@@ -1,0 +1,27 @@
+# Secrets dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+# Nuxt dan Node
+node_modules/
+.nuxt/
+.output/
+dist/
+# Artefak lokal
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
