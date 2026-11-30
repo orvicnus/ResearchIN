@@ -1,0 +1,4 @@
+# Direct dependencies for RPL-CH-001; Python 3.14 on Windows.
+# Reproduce the resolved environment with requirements.lock.txt.
+httpx==0.29.0
+pytest==9.2.0
