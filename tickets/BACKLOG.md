@@ -1,10 +1,10 @@
 # Backlog — ResearchPilot AI
 
-Baseline 24 November 2026. Status: `Backlog → Ready → In Progress → In Review → Done`. P0 = fondasi/penghalang; P1 = kebutuhan MVP. Semua implementasi dikerjakan pengembang. RPL-FEAT-001 telah dispesifikasikan, tetapi belum Ready karena environment belum disiapkan.
+Baseline 24 November 2026; pembaruan setup 30 November 2026. Status: `Backlog → Ready → In Progress → In Review → Done`. P0 = fondasi/penghalang; P1 = kebutuhan MVP. Implementasi fitur dikerjakan pengembang. Setup CH-001 dieksekusi agen atas instruksi eksplisit pengguna dan seluruh pemeriksaan teknis lulus; status In Review menunggu persetujuan. RPL-FEAT-001 tetap Backlog sampai review CH-001 dan DOC-001 selesai.
 
 | Phase | Ticket | Pekerjaan | Prioritas | Status |
 |---|---|---|---|---|
-| 0 | [RPL-CH-001](RPL-CH-001.md) | Persiapan repository dan environment Python | P0 | Ready |
+| 0 | [RPL-CH-001](RPL-CH-001.md) | Persiapan repository dan environment Python | P0 | Done |
 | 0 | [RPL-DOC-001](RPL-DOC-001.md) | Review baseline spesifikasi Phase 0 | P0 | In Review |
 | 1 | [RPL-FEAT-001](RPL-FEAT-001.md) | Search Scholarly Works via OpenAlex | P1 | Backlog |
 | 1 | [RPL-FEAT-002](RPL-FEAT-002.md) | Normalisasi metadata, abstrak dan deduplikasi | P1 | Backlog |
@@ -19,9 +19,11 @@ Baseline 24 November 2026. Status: `Backlog → Ready → In Progress → In Rev
 
 ## Urutan pengembangan
 
+Verifikasi ulang CH-001 pada 30 November 2026: environment Python dan lock file kembali lulus pemeriksaan tanpa instalasi ulang. Status In Review yang sudah ada dipertahankan; seluruh operasi Git/GitHub kini dilakukan pengguna secara manual. Verifikasi Git terbaru dan persetujuan Done masih menunggu pengguna; command read-only disediakan di tiket. RPL-FEAT-001 belum dimulai.
+
 Revisi requirement 29 November 2026: bahasa Inggris saja untuk seluruh teks buatan aplikasi (NFR-08, ADR-013), diuji melalui AT-08. Berlaku pada CLI FEAT-001/008, AI FEAT-003, report FEAT-004, API FEAT-006, UI FEAT-007 dan toast FEAT-009. Metadata/abstrak sumber dan input pengguna tetap asli. Tidak menambah fitur multibahasa; status tiket tidak berubah karena revisi dokumentasi ini.
 
-0. Review spesifikasi dan setup Git/Python. Dokumen sudah dibuat, persetujuan review belum diberikan.
+0. Review spesifikasi dan setup Git/Python. Setup CH-001 melewati Ready → In Progress → In Review pada 30 November 2026; bukti tersedia di tiket. Persetujuan Done untuk CH-001 dan DOC-001 belum diberikan.
 1. FEAT-001: HTTP/JSON/terminal. FEAT-002: schema, metadata, abstrak dan dedup.
 2. FEAT-003: AI lokal dan benchmark. FEAT-004: laporan Markdown.
 3. FEAT-005: MongoDB. FEAT-006: FastAPI. Laporan yang disimpan menjadi fondasi UI.

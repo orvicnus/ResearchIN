@@ -1,0 +1,17 @@
+# Resolved with Python 3.14.0 / pip 25.2 on Windows, 2026-11-30.
+# Snapshot of pip freeze: direct and transitive dependencies, excluding pip.
+# Install with: .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+# Target: Windows / Python 3.14. Not a cross-platform or hash-verified lock.
+anyio==4.16.0
+certifi==2026.11.20
+colorama==0.4.6
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.20
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+typing_extensions==4.16.0
